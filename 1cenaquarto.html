@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Quarto do Jogo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('fundoquarto.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            font-family: 'Press Start 2P', cursive;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            max-height: 90vh;
+            height: auto;
+        }
+
+        .dialogue-box {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 20px;
+    font-size: 10px;
+    color: white;
+    cursor: pointer;
+    background-color: rgba(6, 20, 46, 0.9);
+    transition: background-color 0.3s;
+    border-top: 2px solid #0B1F45;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    min-height: 80px;
+        }
+
+        .dialogue-box:hover {
+            background-color: rgba(40, 60, 100, 0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Personagem -->
+    <img src="sprites/alminml.png" alt="Almi" class="character">
+
+    <!-- Caixa de diálogo -->
+    <div class="dialogue-box" id="dialogueBox" onclick="nextThought()">
+        >>> ...
+    </div>
+
+    <script>
+        const thoughts = [
+            "They say this night is historic — a gathering of all seven bloodlines, sharing the same air, under one roof, after centuries apart. What they don’t say is how unnatural it feels.",
+            "My mother told me since I could speak: never trust anyone who runs hot. My father repeated it like scripture: Veridan are impulsive, aggressive, incapable of restraint. “They’ll smile while they burn you,” he used to say. “They’ll call it love.”",
+            "It’s not just them, the others too — Sortan, Cronida, Sangven, Abissals, Khamet — all raised on chaos, on noise, on bloodlines that bend instead of break. They lack structure and dignity. They chase sensation. We endure.",
+            "But let them watch.",
+            "Let them whisper.",
+            "Noxen don't need to be loud to be seen.",
+            "So, Tonight, I will not be provoked or be baited."
+        ];
+
+        let current = 0;
+        let isTyping = false;
+
+        function typeWriter(text, i, callback) {
+            const box = document.getElementById('dialogueBox');
+            if (i < text.length) {
+                box.innerText = text.substring(0, i + 1);
+                setTimeout(() => typeWriter(text, i + 1, callback), 30);
+            } else {
+                callback();
+            }
+        }
+
+        function nextThought() {
+            if (isTyping) return;
+
+            const box = document.getElementById('dialogueBox');
+
+            if (current < thoughts.length) {
+                isTyping = true;
+                typeWriter(thoughts[current], 0, () => {
+                    isTyping = false;
+                });
+                current++;
+            } else {
+                isTyping = true;
+                typeWriter("Seven walls never meant to fall.", 0, () => {
+    setTimeout(() => {
+        window.location.href = "2cenacorredor.html";
+    }, 1500); // espera 1,5 segundos antes de trocar de página
+});
+            }
+        }
+
+        // Mostra o primeiro pensamento com digitação
+        nextThought();
+    </script>
+
+</body>
+</html>

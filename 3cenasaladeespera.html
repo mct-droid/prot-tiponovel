@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cena Sala de Espera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+        body {
+            background-image: url('fundosaladeespera.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            font-family: 'Press Start 2P', cursive;
+            position: relative;
+            overflow: hidden;
+        }
+
+    .character {
+      position: absolute;
+      bottom: 0;
+      left: 5%;
+      height: 90vh;
+    }
+
+    .opponent {
+      position: absolute;
+      bottom: 0;
+      right: 5%;
+      height: 90vh;
+      display: none;
+    }
+
+    .dialogue-box {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 20px;
+      font-size: 10px;
+      color: white;
+      background-color: rgba(6, 20, 46, 0.9);
+      transition: background-color 0.3s;
+      border-top: 2px solid #0B1F45;
+      white-space: pre-wrap;
+      line-height: 2.2;
+      min-height: 80px;
+      cursor: pointer;
+    }
+
+    .dialogue-box:hover {
+      background-color: rgba(40, 60, 100, 0.9);
+    }
+
+    .opponent-speaking {
+      background-color: rgba(80, 12, 0, 0.9) !important;
+      border-top: 2px solid #ad3a0d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Personagem principal -->
+    <img src="sprites\almiproporcional.png" alt="Almi" class="character">
+
+  <!-- Oponente -->
+  <img src="sprites\neferanrml.png" alt="Oponente" class="opponent" id="opponentSprite">
+
+  <!-- Caixa de diálogo -->
+  <div class="dialogue-box" id="dialogueBox" onclick="nextDialogue()">
+    >>> ...
+  </div>
+
+  <script>
+    const dialogueBox = document.getElementById("dialogueBox");
+    const opponentSprite = document.getElementById("opponentSprite");
+
+    const dialogues = [
+      { text: "The ballroom is quiet.", speaker: "main" },
+      { text: "Not empty — but no one dares speak too loud.", speaker: "main" },
+      { text: "We are all waiting for the call.", speaker: "main" },
+      { text: "I recognize the silence for what it is.", speaker: "main" },
+      { text: "Suspicion.", speaker: "main" },
+      { text: "No one here knows anyone else.", speaker: "main" },
+      { text: "Only what the briefings said. Only what we were taught to fear.", speaker: "main" },
+      { text: "My eyes sweep the room.", speaker: "main" },
+      { text: "Then I see them.", speaker: "main" },
+      { text: "Two boys in wine and black.", speaker: "main" },
+      { text: "One fixing the other’s collar with such intensity.", speaker: "main" },
+      { text: "The taller one — blond, too confident — slaps the other’s cheek lightly.", speaker: "main" },
+      { text: "It echoes.", speaker: "main" },
+      { text: "The other flinches, then kicks him in the shin.", speaker: "main" },
+      { text: "No one says anything.", speaker: "main" },
+      { text: "But I hear a breath shift beside me.", speaker: "main" },
+      { text: "Controlled. Precise.", speaker: "main" },
+      { text: "— “They must be very close” a voice says.", speaker: "opponent", trigger: "showOpponent" },
+      { text: "Not amused. Not curious.", speaker: "main" },
+      { text: "Just... stating a fact.", speaker: "main" },
+      { text: "I glance to the side.", speaker: "main" },
+      { text: "She doesn’t look at me.", speaker: "main" },
+      { text: "Black hair, with her fingers folded neatly over one another. Still as a statue.", speaker: "main" },
+      { text: "Khamet, obviously.", speaker: "main" },
+      { text: "Quiet. Polished.", speaker: "main" },
+      { text: "Not sniffing around like some of the others.", speaker: "main" },
+      { text: "“They're an embarrassment,” I reply.", speaker: "main" },
+      { text: "Not whispering, but not loud either.", speaker: "main" },
+      { text: "She nods once.", speaker: "main" },
+      { text: "We don’t need to agree, already did.", speaker: "main" },
+      { text: "— “Néfera.” she says, still not looking.", speaker: "opponent", trigger: "showOpponent" },
+      { text: "“Almi.”", speaker: "main" },
+      { text: "Of all the voices in this room,", speaker: "main" }
+    ];
+
+    let currentIndex = 0;
+    let isTyping = false;
+
+    function typeWriter(text, i, callback) {
+      if (i < text.length) {
+        dialogueBox.innerText = text.substring(0, i + 1);
+        setTimeout(() => typeWriter(text, i + 1, callback), 30);
+      } else {
+        callback();
+      }
+    }
+
+    function nextDialogue() {
+      if (isTyping) return;
+
+      if (currentIndex < dialogues.length) {
+        const current = dialogues[currentIndex];
+
+        // Troca a cor da caixa de fala conforme quem está falando
+        if (current.speaker === "opponent") {
+          dialogueBox.classList.add("opponent-speaking");
+        } else {
+          dialogueBox.classList.remove("opponent-speaking");
+        }
+
+        // Mostra o oponente se necessário
+        if (current.trigger === "showOpponent") {
+          opponentSprite.style.display = "block";
+        }
+
+        isTyping = true;
+        typeWriter(current.text, 0, () => {
+          isTyping = false;
+          currentIndex++;
+        });
+
+      } else {
+        isTyping = true;
+        dialogueBox.classList.remove("opponent-speaking");
+        typeWriter("hers is the only one I don’t mind beside mine.", 0, () => {
+          setTimeout(() => {
+            window.location.href = "4cenacomecobaile.html";
+          }, 1500);
+        });
+      }
+    }
+
+    // Começa automaticamente
+    nextDialogue();
+  </script>
+
+</body>
+</html>

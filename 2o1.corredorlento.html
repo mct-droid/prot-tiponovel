@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cena Corredor Lento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+        body {
+            background-image: url('fundocorredor.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            font-family: 'Press Start 2P', cursive;
+            position: relative;
+            overflow: hidden;
+        }
+
+    .character {
+      position: absolute;
+      bottom: 0;
+      left: 5%;
+      height: 90vh;
+    }
+
+    .opponent {
+      position: absolute;
+      bottom: 0;
+      right: 5%;
+      height: 90vh;
+      display: none;
+    }
+
+    .dialogue-box {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 20px;
+      font-size: 10px;
+      color: white;
+      background-color: rgba(6, 20, 46, 0.9);
+      transition: background-color 0.3s;
+      border-top: 2px solid #0B1F45;
+      white-space: pre-wrap;
+      line-height: 2.2;
+      min-height: 80px;
+      cursor: pointer;
+    }
+
+    .dialogue-box:hover {
+      background-color: rgba(40, 60, 100, 0.9);
+    }
+
+    .opponent-speaking {
+      background-color: rgba(50, 0, 80, 0.9) !important;
+      border-top: 2px solid #6A0DAD;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Personagem principal -->
+    <img src="sprites\almiproporcional.png" alt="Almi" class="character">
+
+  <!-- Oponente -->
+  <img src="sprites/manvinrml.png" alt="Oponente" class="opponent" id="opponentSprite">
+
+  <!-- Caixa de diálogo -->
+  <div class="dialogue-box" id="dialogueBox" onclick="nextDialogue()">
+    >>> ...
+  </div>
+
+  <script>
+    const dialogueBox = document.getElementById("dialogueBox");
+    const opponentSprite = document.getElementById("opponentSprite");
+
+    const dialogues = [
+      { text: "They call it the Year of Convergence.", speaker: "main" },
+      { text: "A full cycle under one roof — seven kingdoms, seven bloodlines, and a thousand years of distrust packed into twelve months of forced diplomacy.", speaker: "main" },
+      { text: "They say it’s tradition.", speaker: "main" },
+      { text: "But tradition doesn’t soften the air.", speaker: "main" },
+      { text: "It doesn’t ease the tension in the spine, or the way every pair of eyes in this room carries a history I never lived.", speaker: "main" },
+      { text: "We’re expected to cooperate.", speaker: "main" },
+      { text: "To eat and study together.", speaker: "main" },
+      { text: "Sleep under the same roof and pretend that centuries of division are a misunderstanding we’ll laugh about by spring.", speaker: "main" },
+      { text: "But none of that will happen.", speaker: "main" },
+      { text: "Because we were raised to see difference as danger.", speaker: "main" },
+      { text: "And danger, in the eyes of my people, is not something you welcome.", speaker: "main" },
+      { text: "It’s something you outlast.", speaker: "main" },
+      { text: "I don’t expect peace.", speaker: "main" },
+      { text: "I expect strategy.", speaker: "main" },
+      { text: "Manipulation.", speaker: "main" },
+      { text: "Collisi-", speaker: "main" },
+      { text: "— Oh my god, I'm sorry for bumping into you!", speaker: "opponent", trigger: "showOpponent" },
+      { text: "Her skin’s warm-toned, her eyes curious and open. Too open.", speaker: "main" },
+      { text: "Sortan. I’d bet my bloodline on it.", speaker: "main" },
+      { text: "She sees me, freezes for half a second, then waves, and I just look at her with disapproval", speaker: "main" },
+      { text: "After, I give a nod. Nothing more. She waits for a word. I don’t give it. Eventually, she walks past.", speaker: "main" }
+    ];
+
+    let currentIndex = 0;
+    let isTyping = false;
+
+    function typeWriter(text, i, callback) {
+      if (i < text.length) {
+        dialogueBox.innerText = text.substring(0, i + 1);
+        setTimeout(() => typeWriter(text, i + 1, callback), 30);
+      } else {
+        callback();
+      }
+    }
+
+    function nextDialogue() {
+      if (isTyping) return;
+
+      if (currentIndex < dialogues.length) {
+        const current = dialogues[currentIndex];
+
+        // Troca a cor da caixa de fala conforme quem está falando
+        if (current.speaker === "opponent") {
+          dialogueBox.classList.add("opponent-speaking");
+        } else {
+          dialogueBox.classList.remove("opponent-speaking");
+        }
+
+        // Mostra o oponente se necessário
+        if (current.trigger === "showOpponent") {
+          opponentSprite.style.display = "block";
+        }
+
+        isTyping = true;
+        typeWriter(current.text, 0, () => {
+          isTyping = false;
+          currentIndex++;
+        });
+
+      } else {
+        isTyping = true;
+        dialogueBox.classList.remove("opponent-speaking");
+        typeWriter("And I don’t look back.", 0, () => {
+          setTimeout(() => {
+            window.location.href = "3cenasaladeespera.html";
+          }, 1500);
+        });
+      }
+    }
+
+    // Começa automaticamente
+    nextDialogue();
+  </script>
+
+</body>
+</html>

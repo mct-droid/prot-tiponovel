@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Caixa de Texto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: black;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+        }
+
+        .box {
+            background-color: #06142E; /* azul bem escuro */
+            padding: 20px;
+            border-radius: 0; /* sem borda arredondada */
+            max-width: 700px;
+            width: 80%;
+            min-height: 180px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+
+        #text {
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .next-button {
+            background-color: #06142E; /* azul bem escuro */
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            border-radius: 0; /* sem borda arredondada */
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+        }
+
+        .next-button:hover {
+            background-color: #0B1F45; /* azul escuro um pouco mais claro no hover */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <div id="text"></div>
+        <button class="next-button" onclick="nextText()" id="nextButton">NEXT</button>
+    </div>
+
+    <script>
+        const texts = [
+            "Long, long ago...",
+            "Wenty-three races divided the world. Some shared borders in silence and ceremony. Others, with blades drawn and grudges older than maps",
+            "But all obeyed a single law: different species must never grow close.",
+            "Contact was politics.",
+            "Alliance, rare.",
+            "Affection? Forbidden.",
+            "In the far South, seven bloodlines rose to unmatched power. They ruled through fear, tradition, and legacy.",
+            "They became known as the Old Order.",
+            "First came the Noxen — fae of cold, illusion, and silence. With slit pupils, chilled skin, and voices too soft to lie.",
+            "Then the Veridan — born of living earth, heat, and raw emotion. Their skin radiates warmth, their eyes reflect forests, and they can scent whatever is hidden.",
+            "Next, the Abyssals, shaped by deep waters and darker silence. Their eyes pierce through blackness, and their presence feels like drowning in quiet.",
+            "The Sortan followed — wild-blooded and storm-tempered. Luck and chaos trail behind them like whispers, and no room is ever still when they enter it.",
+            "Then came the Khamet, keepers of ancient memory. Golden marks on skin that never forgets, they move with the weight of centuries, and speak like sand shifting.",
+            "After them, the Cronida — those who walk outside time’s rhythm. With hourglass eyes and voices drawn from distant centuries, they bend the now just by standing in it.",
+            "And finally, the Sangven — blood-born, sharp-edged, aristocratic and terrifying. Their shadows flicker wrong. Their teeth hide truths. And their senses expose every secret ever whispered.",
+            "Seven bloodlines.",
+            "Seven thrones."
+        ];
+
+        let currentIndex = 0;
+        let isTyping = false;
+
+        function typeWriter(text, i, callback) {
+            if (i < text.length) {
+                document.getElementById('text').innerHTML = text.substring(0, i + 1);
+                setTimeout(() => typeWriter(text, i + 1, callback), 30);
+            } else if (callback) {
+                callback();
+            }
+        }
+
+        function nextText() {
+            if (isTyping) return; // impede clicar enquanto está digitando
+            const textContainer = document.getElementById('text');
+
+            if (currentIndex < texts.length) {
+                isTyping = true;
+                typeWriter(texts[currentIndex], 0, () => {
+                    isTyping = false;
+                });
+                currentIndex++;
+            } else {
+                typeWriter("Seven walls never meant to fall.", 0, () => {
+    setTimeout(() => {
+        window.location.href = "1cenaquarto.html";
+    }, 1500); // espera 1,5 segundos antes de trocar de página
+});
+
+            }
+        }
+
+        
+        nextText();
+    </script>
+
+</body>
+</html>

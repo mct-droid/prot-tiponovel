@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cena Corredor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url('fundocorredor.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            font-family: 'Press Start 2P', cursive;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            max-height: 90vh;
+            height: auto;
+        }
+
+        .dialogue-box {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px;
+            font-size: 10px;
+            color: white;
+            background-color: rgba(6, 20, 46, 0.9);
+            transition: background-color 0.3s;
+            border-top: 2px solid #0B1F45;
+            white-space: pre-wrap;
+            line-height: 1.8;
+            min-height: 100px;
+        }
+
+        .dialogue-box:hover {
+            background-color: rgba(40, 60, 100, 0.9);
+        }
+
+        .choice-buttons {
+            margin-top: 15px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .choice-button {
+            background-color: #0B1F45;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            font-size: 8px;
+            font-family: 'Press Start 2P', cursive;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .choice-button:hover {
+            background-color: #1A2C60;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Personagem -->
+    <img src="sprites/alminml.png" alt="Almi" class="character">
+
+    <!-- Caixa de diálogo -->
+    <div class="dialogue-box" id="dialogueBox" onclick="nextThought()">
+        >>> ...
+    </div>
+
+    <script>
+        const thoughts = [
+            "The door closes behind me with a soft click.",
+            "The hallway is colder than my room and is longer than it should be.",
+            "Silent — but not in a comforting way.",
+            "I don’t hear voices.",
+            "Not yet.",
+            "Just the sound of my own shoes echoing against the stone.",
+            "Every few steps, my thoughts resurface, but part of me wants this over with.",
+            "I should..."
+        ];
+
+        let current = 0;
+        let isTyping = false;
+        let finished = false;
+
+        function typeWriter(text, i, callback) {
+            const box = document.getElementById('dialogueBox');
+            if (i < text.length) {
+                box.innerText = text.substring(0, i + 1);
+                setTimeout(() => typeWriter(text, i + 1, callback), 30);
+            } else {
+                callback();
+            }
+        }
+
+        function nextThought() {
+            if (isTyping || finished) return;
+
+            const box = document.getElementById('dialogueBox');
+
+            if (current < thoughts.length) {
+                isTyping = true;
+                typeWriter(thoughts[current], 0, () => {
+                    isTyping = false;
+                    current++;
+                });
+            } else {
+                showChoices();
+            }
+        }
+
+        function showChoices() {
+            finished = true;
+            const box = document.getElementById('dialogueBox');
+            box.innerHTML = "I should...<br><br>";
+
+            const container = document.createElement('div');
+            container.classList.add('choice-buttons');
+
+            const options = [
+                { label: 'Walk slowly', path: '2o1.corredorlento.html' },
+                { label: 'Walk at a natural pace', path: '2o2.corredornormal.html' },
+                { label: 'Walk quickly', path: '2o3.corredorrapido.html' }
+            ];
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.innerText = opt.label;
+                btn.classList.add('choice-button');
+                btn.onclick = (e) => {
+                    e.stopPropagation(); // impede conflito com clique da caixa
+                    window.location.href = opt.path;
+                };
+                container.appendChild(btn);
+            });
+
+            box.appendChild(container);
+        }
+
+        // Começa a digitação
+        nextThought();
+    </script>
+
+</body>
+</html>
